@@ -1,0 +1,24 @@
+# Generated mods / outputs / temporary files
+/output/
+/output*/
+*.zip
+*.log
+/RE4R_SkinPacker.exe
+*.exe.config
+*.pdb
+
+# Local game-derived template data (never commit game assets)
+/templates/*.header
+/templates/*.png
+/templates/custom/
+
+# Local presets (keep only the README)
+/presets/*
+!/presets/README.md
+
+# OS / IDE
+Thumbs.db
+desktop.ini
+.vs/
+*.user
+*.suo
