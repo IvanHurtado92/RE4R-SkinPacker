@@ -7,14 +7,8 @@
 *.exe.config
 *.pdb
 
-# Local game-derived template data (never commit game assets)
-/templates/*.header
-/templates/*.png
+# User-created custom slots (personal templates)
 /templates/custom/
-
-# Local presets (keep only the README)
-/presets/*
-!/presets/README.md
 
 # OS / IDE
 Thumbs.db

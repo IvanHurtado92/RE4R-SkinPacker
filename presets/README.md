@@ -1,14 +1,14 @@
 # presets/
 
-Local preset data for the extra character/outfit presets. Game-derived files are
-**not** committed to this repository (see `.gitignore`).
-
-Populate this folder from your own legally owned copy of Resident Evil 4 Remake:
-extract the original `.tex` files with RETool, then for every slot save:
+Preset data for the 17 extra character/outfit presets (90 slots), included in this
+repository. It was generated from original `.tex` files of a legally owned copy of
+Resident Evil 4 Remake:
 
 - `<key>.header` — first `dataOff` bytes of the original `.tex` (`0x28 + mipHeaderSize`);
 - `<key>.alpha.png` — alpha channel of the decoded original as an 8-bit grayscale PNG
   (or RGBA with alpha in the A channel).
+
+Only TEX headers and alpha-mask channels are stored here (no color texture maps).
 
 ## Format
 
@@ -62,5 +62,5 @@ can be anything.
 | `hunk_chi300` | HUNK – Mercenaries (chi300) | body, equipment, jacket |
 | `wesker_chj000` | Wesker – Mercenaries (chj000) | torso, legs, holster |
 
-Without these files, every preset is still available as a manual slot through the
-**Other skins / characters** tab using the original `.tex` files directly.
+Every preset can also be added manually through the **Other skins / characters** tab
+using the original `.tex` files directly (for example, for textures outside these presets).

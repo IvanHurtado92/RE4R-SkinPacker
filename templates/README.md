@@ -1,10 +1,8 @@
 # templates/
 
-Local template data for the built-in **Leon Casual (`cha004_00`)** preset.
-Game-derived files are **not** committed to this repository (see `.gitignore`).
-
-To use the built-in preset, populate this folder from your own legally owned copy
-of Resident Evil 4 Remake:
+Template data for the built-in **Leon Casual (`cha004_00`)** preset, included in this
+repository. It was generated from original `.tex` files of a legally owned copy of
+Resident Evil 4 Remake (only TEX headers and alpha-mask channels; no color textures):
 
 | File | Size | Description |
 |---|---|---|
@@ -25,8 +23,7 @@ The badge albedo is opaque (no alpha file needed).
 3. Decode each original `.tex` (e.g. `.tex` → `.dds` with RETool, `.dds` → `.png` with `texconv`)
    and save its alpha channel as an 8-bit grayscale PNG with the expected name.
 
-Alternatively, skip this folder entirely and use the **Other skins / characters** tab in the
-app: add the original `.tex` files directly as custom slots — the app extracts header and
-alpha automatically.
+You can also add any other original `.tex` files directly from the **Other skins / characters**
+tab — the app extracts header and alpha automatically.
 
 The 17 additional game presets use `presets\` instead; see `presets/README.md`.

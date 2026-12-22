@@ -31,5 +31,13 @@ SOFTWARE.
 
 ## Tools used during development (not included)
 
-- [FluffyQuack's RETool](https://fluffyquack.com/tools/) — used only locally to extract original game textures when creating templates/presets; not distributed here.
+- [FluffyQuack's RETool](https://fluffyquack.com/tools/) — used only locally to extract original game textures when creating the preset/template data; not distributed here.
 - [REE.PAK.Tool](https://github.com/Ekey/REE.PAK.Tool) by Ekey — filename list reference; not distributed here.
+
+## Game-derived template data
+
+The `templates/` and `presets/` folders contain TEX header bytes and alpha-mask channels
+extracted from original Resident Evil 4 Remake textures (owned copy of the game) for
+modding interoperability. They contain no full color texture maps, 3D models, audio or
+game executables. Resident Evil 4 is a trademark of Capcom; this project is unofficial and
+not affiliated with or endorsed by Capcom.

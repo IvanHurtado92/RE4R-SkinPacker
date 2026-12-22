@@ -37,11 +37,14 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 `build.ps1` compiles `src\Core.cs` and `src\Program.cs` with the C# compiler that ships with .NET Framework (`csc.exe`).
 
-### Templates and presets (important)
+### Templates and presets included
 
-This repository **does not contain game-derived assets** (no texture data, headers or alpha masks extracted from the game). To use the built-in **Leon Casual (cha004_00)** preset, place your own template files in `templates\`; see [`templates/README.md`](templates/README.md).
+The repository ships with:
 
-The screenshot above shows the built-in preset with local templates. The 17 additional game presets (list below) can be populated locally in `presets\` from a legally owned copy of the game; see [`presets/README.md`](presets/README.md). Without them, the app still works: go to **Other skins / characters** and add any original `.tex` you extracted from your game.
+- `templates\` — TEX headers and alpha masks for the built-in **Leon Casual (cha004_00)** preset (see [`templates/README.md`](templates/README.md)).
+- `presets\` — **17 character/outfit presets, 90 slots** with their headers and alpha masks (see [`presets/README.md`](presets/README.md) and the list below).
+
+The template files were generated from original game `.tex` files (headers and alpha-mask channels only; no full color textures are included). You can still use **Other skins / characters** to add any original `.tex` you extracted from your game as a custom slot.
 
 ---
 
@@ -118,9 +121,9 @@ Optional: **Include extra .tex copies** also writes `<name>.tex` next to `<name>
 
 ---
 
-## Presets included when template data is present
+## Presets included
 
-The repository's preset loader supports one built-in preset plus presets stored in `presets\`:
+The repository includes one built-in preset plus 17 presets stored in `presets\`:
 
 | Preset id | Character / outfit | Slots |
 |---|---|---|
@@ -145,7 +148,7 @@ The repository's preset loader supports one built-in preset plus presets stored 
 
 Each slot stores the original size/format/mips and alpha mask, extracted from the game's own `.tex` files (e.g. 2048×2048 BC7 sRGB, 4096×4096 BC7, BC1 256×256, etc.).
 
-> **Not shipped:** the `presets\` template data and compiled `RE4R_SkinPacker.exe` are excluded from this repository. Build the exe with `build.ps1`; and see `presets/README.md` / `templates/README.md` to populate template data locally from your own game copy.
+> **Not shipped:** the compiled `RE4R_SkinPacker.exe` is excluded from the source repository; build it with `build.ps1`. The preset/template data under `presets\` and `templates\` **is** included. See `presets/README.md` and `templates/README.md` for the data format and how it was generated.
 
 ### Reference: RE4R character / outfit IDs
 
@@ -185,10 +188,10 @@ RE4R_SkinPacker.exe --pack
 Examples:
 
 ```powershell
-# Preset slot (if presets/ is populated)
+# Preset slot
 RE4R_SkinPacker.exe --pack --preset-slot "leon_cha002_chaqueta|cha002_01_jacket_albd|C:\img\jacket.png" --name "My Jacket" --out C:\out --log C:\out\log.txt
 
-# Built-in Leon preset (if templates/ is populated)
+# Built-in Leon preset
 RE4R_SkinPacker.exe --pack --badge "C:\img\badge.png" --nrmr "C:\img\normal.png" --name "My Leon" --out C:\out --log C:\out\log.txt
 
 # Custom slot from an extracted original .tex
@@ -209,8 +212,8 @@ RE4R-SkinPacker/
 ├─ src/Core.cs            image/TEX processing, presets, ZIP/mod builder, localization
 ├─ src/Program.cs         WinForms GUI, custom slot dialog, CLI
 ├─ tools/texconv.exe      DirectXTex texture converter (Microsoft, MIT)
-├─ templates/README.md    how to add local templates (game-derived files ignored)
-├─ presets/README.md      how to add local presets (game-derived files ignored)
+├─ templates/             Leon Casual templates (headers + alpha masks) + README
+├─ presets/               17 presets (index.tsv, slots.tsv, headers + alpha masks) + README
 ├─ docs/screenshot.png    GUI screenshot (English default)
 ├─ build.ps1              compiles RE4R_SkinPacker.exe with .NET Framework csc
 ├─ THIRD_PARTY_NOTICES.md
@@ -225,7 +228,7 @@ RE4R-SkinPacker/
 ## Tests performed (development)
 
 - Built-in Leon preset: badge/nrmr outputs byte-identical to manual conversions; OpenGL normal map detected and G flipped.
-- Game presets: 17 presets / 90 slots populated from an installed copy; e.g. Leon cha002 jacket 4096×4096 albedo+normal encoded in ~12 s; non-standard mip tables (`skin_nrmr`, `hand_nrmr`, `holster_nrmr`, `embroidery_nrmr`, `feather_albd`) normalized and verified with RETool/texconv.
+- Game presets: 17 presets / 90 slots included; e.g. Leon cha002 jacket 4096×4096 albedo+normal encoded in ~12 s; non-standard mip tables (`skin_nrmr`, `hand_nrmr`, `holster_nrmr`, `embroidery_nrmr`, `feather_albd`) normalized and verified with RETool/texconv.
 - Custom slots: BC1 albedo identical to reference; BC7 with original alpha; normal map via curl; grayscale alpha mask verified; invalid TEX rejected.
 - Input variations: 1024/512/256 PNG (upscale warning), 1600×1200 non-square (rejected / accepted with stretch), TGA, DirectX normal map left unflipped.
 - ZIP-only default, `--folder`, `--nozip`; GUI language switch (English default, Spanish optional).
@@ -234,9 +237,10 @@ RE4R-SkinPacker/
 
 - Special packed formats (NRRC/NRRA/NRRO etc.) are only handled as a linear copy; their channels are not unpacked.
 - No WebP; TGA with palette not supported; maximum 8192 px.
-- The repo contains no game assets: game-derived template/preset data is local-only.
 - Generated normal map from albedo is an approximation; BC1 is lossy; upscaling does not invent detail.
 
 ## Legal
 
-This is an unofficial fan-made modding tool, not affiliated with or endorsed by Capcom. Resident Evil 4 is a trademark of Capcom. No assets from the game are included in this repository. Use it only with files from your own legally owned copy of the game.
+This is an unofficial fan-made modding tool, not affiliated with or endorsed by Capcom. Resident Evil 4 is a trademark of Capcom.
+
+The `templates\` and `presets\` folders contain small pieces derived from the original game textures (TEX headers and alpha-mask channels) for modding interoperability; they contain no full color texture maps, models, or game executables. If you are a rights holder and want this data removed, please open an issue. Use the tool only with files from your own legally owned copy of the game.
